@@ -5,7 +5,7 @@ name = "Headscale"
 description.en = "Tailscale control server implementation, a WireGuard-based VPN"
 description.fr = "Implémentation du serveur de contrôle Tailscale, un VPN basé sur WireGuard"
 
-version = "0.29.8~ynh1"
+version = "0.29.9~ynh1"
 
 maintainers = ["tituspijean"]
 
@@ -54,10 +54,10 @@ ram.runtime = "50M"
     [resources.sources.main]
     rename = "headscale"
 
-    amd64.url = "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_linux_amd64"
-    amd64.sha256 = "4f55dc066924bdc234a4b300c7330df4fbd89d42ba180176b6335d4a3c19759b"
-    arm64.url = "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_linux_arm64"
-    arm64.sha256 = "0b02e6f23e0fc3cbe679f9fd3abf9933f6c579e1cb7fca94e2d921d15948b755"
+    amd64.url = "https://github.com/juanfont/headscale/releases/download/v0.29.9/headscale_0.29.9_linux_amd64"
+    amd64.sha256 = "b40becb5d94675a05fa7ec11a5ccd0c5c92ecaf03aee80afd3b0c05ef1cfe746"
+    arm64.url = "https://github.com/juanfont/headscale/releases/download/v0.29.9/headscale_0.29.9_linux_arm64"
+    arm64.sha256 = "06a6bd3a64847786bac16c1ee27a9fbd77e9bdeae2341c53b076e32acf30cea9"
 
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset.amd64 = ".*_linux_amd64$"
