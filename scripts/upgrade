@@ -57,6 +57,14 @@ if ynh_app_upgrading_from_version_before 0.29.1~ynh1; then
 fi
 
 #=================================================
+# ENABLE PORT FORWARDING
+#=================================================
+ynh_script_progression "Enabling port forwarding..."
+
+ynh_config_add --template="../conf/sysctl.conf" --destination="/etc/sysctl.d/$app.conf"
+sysctl -p /etc/sysctl.d/$app.conf
+
+#=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
 #=================================================
 ynh_script_progression "Upgrading system configurations related to $app..."
