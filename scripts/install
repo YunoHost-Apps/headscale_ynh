@@ -42,6 +42,14 @@ ynh_config_add_logrotate
 yunohost service add $app --description="Control server for the WireGuard-based VPN" --log="/var/log/$app/$app.log"
 
 #=================================================
+# ENABLE PORT FORWARDING
+#=================================================
+ynh_script_progression "Enabling port forwarding..."
+
+ynh_config_add --template="../conf/sysctl.conf" --destination="/etc/sysctl.d/$app.conf"
+sysctl -p /etc/sysctl.d/$app.conf
+
+#=================================================
 # START SYSTEMD SERVICE
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."

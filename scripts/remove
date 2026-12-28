@@ -31,6 +31,9 @@ fi
 ynh_safe_rm "/etc/dnsmasq.d/$app"
 ynh_systemctl --service=dnsmasq --action="reload"
 
+# Remove sysctl file for port forwarding
+ynh_safe_rm "/etc/sysctl.d/$app.conf"
+
 #=================================================
 # END OF SCRIPT
 #=================================================

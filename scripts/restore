@@ -27,6 +27,14 @@ ynh_restore "/etc/logrotate.d/$app"
 yunohost service add $app --description="Control server for the WireGuard-based VPN" --log="/var/log/$app/$app.log"
 
 #=================================================
+# ENABLE PORT FORWARDING
+#=================================================
+ynh_script_progression "Enabling port forwarding..."
+
+ynh_restore "/etc/sysctl.d/$app.conf"
+sysctl -p /etc/sysctl.d/$app.conf
+
+#=================================================
 # SETUP DEX FOR OIDC
 #=================================================
 
